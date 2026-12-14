@@ -14,6 +14,8 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: ApexDriveiOS
+        excludes:
+          - Info.plist
       - path: Vehicles
         type: folder
         buildPhase: resources
@@ -25,13 +27,9 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.apexdrive.simulator.ios
+        INFOPLIST_FILE: ApexDriveiOS/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
         TARGETED_DEVICE_FAMILY: "1,2"
-        INFOPLIST_KEY_CADisableMinimumFrameDurationOnPhone: true
-        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: true
-        INFOPLIST_KEY_UILaunchScreen_Generation: true
-        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
-        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait"
-        INFOPLIST_KEY_NSMotionUsageDescription: "Used for optional gyroscope tilt steering."
   ApexDriveMacApp:
     type: application
     platform: macOS
@@ -46,4 +44,5 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.apexdrive.simulator.mac
+        GENERATE_INFOPLIST_FILE: YES
         ARCHS: "arm64 x86_64"
