@@ -1,0 +1,42 @@
+name: Build iOS & iPadOS IPA
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select latest Xcode
+        run: |
+          XCODE_APP=$(ls -d /Applications/Xcode*.app | sort -V | tail -n 1)
+          echo "Using $XCODE_APP"
+          sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+
+      - name: Run ApexDrive QA Physics & Registry Tests
+        run: swift run ApexDriveQARunner
+
+      - name: Build unsigned iPhone/iPad IPA
+        run: |
+          chmod +x build_ios_ipa.sh
+          ./build_ios_ipa.sh
+
+      - name: Upload ApexDrive.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ApexDrive-iOS-IPA
+          path: build/ApexDrive.ipa
+          if-no-files-found: error

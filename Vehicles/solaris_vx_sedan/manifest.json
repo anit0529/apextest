@@ -1,0 +1,101 @@
+{
+  "id": "solaris_vx_sedan",
+  "name": "VX-5 Touring",
+  "manufacturer": "Solaris",
+  "year": 2025,
+  "category": "Sedans",
+  "description": "Refined midsize touring sedan tuned for predictable highway composure and smooth daily driving.",
+  "priceCredits": 29500,
+  "defaultPaint": { "r": 0.28, "g": 0.36, "b": 0.44 },
+  "defaultFinish": "metallic",
+  "engine": {
+    "configurationName": "2.5L NA Inline-4",
+    "cylinderCount": 4,
+    "displacementLiters": 2.5,
+    "induction": "Naturally Aspirated",
+    "idleRPM": 720,
+    "redlineRPM": 6500,
+    "maxRPM": 6800,
+    "engineBrakingFactor": 0.28,
+    "flywheelInertiaKgM2": 0.21,
+    "maxBoostBar": 0.0,
+    "turboSpoolRate": 0.0,
+    "optimalTempCelsius": 90,
+    "overheatTempCelsius": 118,
+    "fuelTankLiters": 56,
+    "baseFuelBurnLitersPer100Km": 7.1,
+    "torqueCurve": [
+      { "rpm": 720, "torqueNm": 130 },
+      { "rpm": 2200, "torqueNm": 215 },
+      { "rpm": 4200, "torqueNm": 252 },
+      { "rpm": 5800, "torqueNm": 236 },
+      { "rpm": 6800, "torqueNm": 195 }
+    ]
+  },
+  "transmission": {
+    "gearRatios": [3.55, 2.05, 1.38, 1.03, 0.82, 0.68],
+    "reverseRatio": 3.45,
+    "finalDriveRatio": 3.82,
+    "shiftDurationSeconds": 0.22,
+    "hasPaddleShifters": false,
+    "drivetrain": "FWD",
+    "awdFrontSplit": 1.0,
+    "lsdLockingFactor": 0.10
+  },
+  "suspension": {
+    "frontSpringStiffnessNm": 29500,
+    "rearSpringStiffnessNm": 27500,
+    "frontDamperNsM": 2450,
+    "rearDamperNsM": 2350,
+    "antiRollStiffnessFront": 11500,
+    "antiRollStiffnessRear": 10500,
+    "restLengthMeters": 0.28,
+    "maxTravelMeters": 0.15,
+    "groundClearanceMeters": 0.15
+  },
+  "tyres": {
+    "wheelRadiusMeters": 0.33,
+    "tyreWidthMeters": 0.225,
+    "defaultCompound": "ecoAllSeason",
+    "peakGripCoefficient": 0.96,
+    "optimalTempCelsius": 70
+  },
+  "brakes": {
+    "maxBrakeTorqueNm": 4900,
+    "defaultFrontBias": 0.66,
+    "coolingRate": 0.72,
+    "handbrakeTorqueNm": 4100
+  },
+  "aero": {
+    "dragCoefficientCd": 0.27,
+    "frontalAreaM2": 2.25,
+    "downforceCoefficientCl": 0.04
+  },
+  "dimensions": {
+    "massKg": 1495,
+    "lengthMeters": 4.78,
+    "widthMeters": 1.84,
+    "heightMeters": 1.45,
+    "wheelbaseMeters": 2.82,
+    "frontTrackMeters": 1.58,
+    "rearTrackMeters": 1.59,
+    "cogHeightMeters": 0.51,
+    "frontWeightBias": 0.60
+  },
+  "steering": {
+    "maxWheelSteerAngleDegrees": 38,
+    "steeringRatio": 14.8,
+    "ackermannFactor": 0.82,
+    "speedSensitivity": 0.34
+  },
+  "audio": {
+    "baseNoteHz": 29,
+    "harmonicRichness": 0.52,
+    "exhaustDepth": 0.42,
+    "turboWhineGain": 0.0,
+    "hasExhaustPops": false
+  },
+  "supportsBodyKits": true,
+  "supportsForcedInductionUpgrade": true,
+  "assets": {}
+}
